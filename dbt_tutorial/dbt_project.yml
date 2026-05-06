@@ -5,6 +5,7 @@
 name: 'dbt_tutorial'
 version: '1.0.0'
 
+
 # This setting configures which "profile" dbt uses for this project.
 profile: 'dbt_tutorial'
 
@@ -34,3 +35,16 @@ models:
     # Config indicated by + and applies to all files under models/example/
     bronze:
       +materialized: table
+      +schema: bronze
+    # Config indicated by + and applies to all files under models/example/
+    silver:
+      +materialized: table
+      +schema: silver
+    # Config indicated by + and applies to all files under models/example/
+    gold:
+      +materialized: table
+      +schema: gold
+
+seeds:
+  dbt_tutorial:
+    +schema: bronze

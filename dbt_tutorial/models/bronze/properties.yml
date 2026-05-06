@@ -1,16 +1,34 @@
 version: 2
+
 models:
-  - name: bronze_date # must match the name of the model file
+  - name: bronze_date
     description: "This is the bronze layer for the date dimension table."
     config:
       materialized: view
-      
-  - name: bronze_product # must match the name of the model file
+
+  - name: bronze_product
     description: "This is the bronze layer for the product dimension table."
     config:
       materialized: view
 
-  - name: bronze_sales # must match the name of the model file
+  - name: bronze_sales
     description: "This is the bronze layer for the sales fact table."
-    config:
-      materialized: view
+    columns:
+      - name: sales_id
+        description: "The unique identifier for each sale."
+        data_tests:
+          - not_null
+          - unique
+      - name: gross_amount
+        description: "The total amount of the sale before discounts."
+        data_tests:
+          - generic_non_negative
+
+  - name: bronze_store
+    description: "This is the bronze layer for the store dimension table."
+    columns:
+      - name: store_sk
+        description: "The unique identifier for each store."
+        data_tests:
+          - not_null
+          - unique
