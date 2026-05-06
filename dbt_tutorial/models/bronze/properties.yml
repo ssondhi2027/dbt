@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: bronze_date # must match the name of the model file
+    description: "This is the bronze layer for the date dimension table."
+    config:
+      materialized: view
+      
+  - name: bronze_product # must match the name of the model file
+    description: "This is the bronze layer for the product dimension table."
+    config:
+      materialized: view
+
+  - name: bronze_sales # must match the name of the model file
+    description: "This is the bronze layer for the sales fact table."
+    config:
+      materialized: view
