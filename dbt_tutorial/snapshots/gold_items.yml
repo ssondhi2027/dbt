@@ -1,0 +1,9 @@
+snapshots:
+  - name: gold_items
+    config:
+      target_schema: snapshots
+      database: dbt
+      unique_key: id
+      strategy: timestamp
+      updated_at: updateDate
+      dbt_valid_to_current: "to_date('9999-12-31')"
