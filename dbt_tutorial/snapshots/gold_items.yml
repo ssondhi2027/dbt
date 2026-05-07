@@ -2,7 +2,7 @@ snapshots:
   - name: gold_items
     config:
       target_schema: snapshots
-      database: dbt
+      database: '{{target.catalog}}'
       unique_key: id
       strategy: timestamp
       updated_at: updateDate

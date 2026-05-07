@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: source
     description: "This is the source data for our sales and returns data warehouse."
-    database: dbt
+    database: '{{target.catalog}}'
     schema: source
     tables:
       - name: fact_sales
