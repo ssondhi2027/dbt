@@ -8,3 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
+
+# dbt files
+dbt_packages/
+target/
+logs/
+
+# Secrets
+dbt_tutorial/profiles.yml
